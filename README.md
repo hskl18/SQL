@@ -1,7 +1,13 @@
 # SQL in C++
 
 A small relational database engine written from scratch in C++17.
-It parses a focused subset of SQL, stores each table in checksummed 4 KB pages, keeps a B+ tree index for every field, and recovers each statement atomically after a crash through a write-ahead log.
+Production databases are too large to read end to end, so this engine keeps each step from a SQL statement to bytes on disk small enough to follow in the source.
+
+- Parses a small SQL-like language: `create table ... fields`, `insert into ... values`, and `select` with `where`.
+- Stores each table in checksummed 4 KB pages.
+- Keeps a B+ tree index for every field.
+- Logs each change ahead of the table file, redoes a complete log record after a crash, and reports a torn record as corruption.
+- Builds with CMake and no third-party dependency.
 
 I wrote the first version in 2023 while learning C++ and rebuilt the storage engine in 2026.
 The [`original-2023`](https://github.com/hskl18/SQL/tree/original-2023) tag keeps the first version.
